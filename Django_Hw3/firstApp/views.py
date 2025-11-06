@@ -67,6 +67,8 @@ def get_data_by_key(request, key):
 
 @csrf_exempt
 def update_data(request):
+    if request.method != "POST":
+        return HttpResponse("Invalid Method")
 
     try:
         new_data = json.loads(request.body)
